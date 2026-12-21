@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Subtitle Converter | XNian Studio</title>
+    <meta
+      name="description"
+      content="Convert SRT and WebVTT subtitle files, shift timestamps, preview the result, and download it locally."
+    />
+    <link rel="stylesheet" href="./styles.css" />
+    <script src="./app.js" defer></script>
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>Subtitle Converter</h1>
+        <p>
+          Convert SRT and WebVTT subtitle files, shift timestamps, preview the
+          result, and download it locally.
+        </p>
+        <a
+          href="https://xnian.app/files/subtitle-converter/?utm_source=github&utm_medium=referral&utm_campaign=subtitle_converter"
+          target="_blank"
+          rel="noopener noreferrer"
+          >Online demo at XNian Studio</a
+        >
+      </header>
+      <section
+        class="tool"
+        data-subtitles
+        data-ui='{"file":"Open subtitle file","source":"Source subtitles","format":"Output format","offset":"Offset in seconds","convert":"Convert","download":"Download subtitles","result":"Converted subtitles","done":"Cues written: {count}","invalid":"Check the subtitle format and time offset. At least one cue must remain on the timeline.","fileError":"Could not open the file. Choose an SRT or VTT file under 5 MB."}'
+      >
+        <form class="tool-body">
+          <label class="field"
+            ><span>Open subtitle file</span
+            ><input type="file" accept=".srt,.vtt,text/plain,text/vtt" /></label
+          ><label class="field"
+            ><span>Source subtitles</span
+            ><textarea name="source" required></textarea>
+          </label>
+          <div class="tool-row">
+            <label class="field"
+              ><span>Output format</span
+              ><select name="format">
+                <option value="vtt">VTT</option>
+                <option value="srt">SRT</option>
+              </select></label
+            ><label class="field"
+              ><span>Offset in seconds</span
+              ><input
+                name="offset"
+                type="number"
+                min="-86400"
+                max="86400"
+                step="0.001"
+                value="0"
+                required /></label
+            ><button class="button" type="submit">Convert</button
+            ><button
+              class="button secondary"
+              type="button"
+              data-download
+              disabled
+            >
+              Download subtitles
+            </button>
+          </div>
+          <p class="status" role="status" hidden></p>
+          <label class="field" data-result hidden
+            ><span>Converted subtitles</span><textarea readonly></textarea>
+          </label>
+        </form>
+      </section>
+      <footer>
+        <p>
+          Made by <a href="https://github.com/MZCretin">MZCretin</a> ·
+          <a
+            href="https://xnian.app/files/subtitle-converter/?utm_source=github&utm_medium=referral&utm_campaign=subtitle_converter"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Try Subtitle Converter online</a
+          >
+        </p>
+      </footer>
+    </main>
+  </body>
+</html>
